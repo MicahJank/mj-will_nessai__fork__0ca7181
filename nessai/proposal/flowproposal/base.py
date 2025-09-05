@@ -115,7 +115,7 @@ class BaseFlowProposal(RejectionProposal):
         reverse_reparameterisations=False,
         map_to_unit_hypercube=False,
     ):
-        super().__init__(model)
+        super().__init__(model, output=output)
 
         self._x_dtype = None
         self._x_prime_dtype = None
@@ -151,8 +151,6 @@ class BaseFlowProposal(RejectionProposal):
             )
         self.fallback_reparameterisation = fallback_reparameterisation
         self.reverse_reparameterisations = reverse_reparameterisations
-
-        self.output = output if output is not None else os.getcwd()
 
         self.check_acceptance = check_acceptance
         self.flow_config = flow_config

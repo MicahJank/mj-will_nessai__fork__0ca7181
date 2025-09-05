@@ -5,6 +5,7 @@ Base object for all proposal classes.
 
 import datetime
 import logging
+import os
 from abc import ABC, abstractmethod
 
 import numpy as np
@@ -22,7 +23,7 @@ class Proposal(ABC):
         User-defined model
     """
 
-    def __init__(self, model):
+    def __init__(self, model, output=None):
         self.model = model
         self.populated = True
         self._initialised = False
@@ -33,6 +34,10 @@ class Proposal(ABC):
         self.samples = []
         self.indices = []
         self._checked_population = True
+
+        if output is None:
+            output = os.getcwd()
+        self.output = output
 
     @property
     def initialised(self):
@@ -52,6 +57,18 @@ class Proposal(ABC):
         Initialise the proposal
         """
         self.initialised = True
+        os.makedirs(self.output, exist_ok=True)
+
+    def set_output(self, output):
+        """Set the output directory.
+
+        Parameters
+        ----------
+        output : str
+            Path to the output directory.
+        """
+        self.output = output
+        os.makedirs(self.output, exist_ok=True)
 
     def evaluate_likelihoods(self):
         """Evaluate the likelihoods for the pool of live points."""
