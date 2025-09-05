@@ -5,6 +5,7 @@ Test the base proposal class.
 
 import logging
 import pickle
+import os
 from unittest.mock import MagicMock, Mock, create_autospec
 
 import numpy as np
@@ -32,6 +33,16 @@ def test_init(proposal):
     assert proposal.training_count == 0
     assert proposal._checked_population is True
     assert proposal.population_time.total_seconds() == 0
+
+
+def test_set_output(tmpdir):
+    """Assert the output is created and set."""
+    output = str(tmpdir.mkdir("test"))
+    model = Mock()
+    proposal = DummyProposal(model)
+    proposal.set_output(output)
+    assert proposal.output == output
+    assert os.path.exists(output)
 
 
 def test_init_with_draw():
